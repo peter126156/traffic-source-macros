@@ -27,3 +27,9 @@ Run `python3 check.py` with Python 3.9 or later. The script reads only the bundl
 ## Suggested citation
 
 Argus Track, [Traffic source macro reference](https://argustrack.net/tools.html#source-macros), 18 December 2026 snapshot. The dataset is maintained by the product team. No endorsement from the platforms listed is implied.
+
+## Can two sources share a click ID but use different prices?
+
+Yes. Among the 30 presets with both fields there are 435 unordered pairs. Of the 28 pairs with identical ID placeholders, 22 have different cost placeholders. For example, MGID and DaoAd both use `{click_id}` but their price fields use `{click_price}` and `{cpc}` respectively. Check the cost field independently when cloning a tracking URL.
+
+Run `python3 check.py` to reproduce this comparison. Each pair is counted once, with case and delimiters preserved. Sources recur across pairs, so these counts cannot estimate failure rates. See the [method and source table](https://argustrack.net/guide-macro-study.html#pairs) or [Vietnamese edition](https://argustrack.net/guide-macro-study-vi.html#pairs).

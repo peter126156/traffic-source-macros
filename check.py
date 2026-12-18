@@ -1,3 +1,4 @@
+from itertools import combinations
 import csv
 import json
 from collections import Counter
@@ -14,3 +15,13 @@ if expected != rows or len(set(s['slug'] for s in sources)) != len(sources):
 print(len(sources), 'sources,', len(rows), 'rows', Counter(row[3] for row in rows))
 print(len({row[2] for row in rows if row[3] == 'External ID'}), 'distinct external ID placeholders')
 print(Counter(tuple(sorted({role for key, macro, role in s['fields']})) for s in sources))
+
+complete = []
+for source in sources:
+    fields = {role: macro for _, macro, role in source['fields']}
+    if fields.get('External ID') and fields.get('Cost'):
+        complete.append((fields['External ID'], fields['Cost']))
+pairs = Counter((a == b, x == y) for (a, x), (b, y) in combinations(complete, 2))
+print(sum(pairs.values()), 'pairs with both fields,',
+      pairs[True, True] + pairs[True, False], 'matching ID placeholders,',
+      pairs[True, False], 'matching ID but different cost placeholders')
